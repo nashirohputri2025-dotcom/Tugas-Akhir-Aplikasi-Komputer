@@ -1,0 +1,1944 @@
+% Tugas Aplikom 7 - Nashiroh
+% Konversi ke format Euler Math Toolbox (.en)
+% Isi teks dipertahankan; gambar asli disertakan dalam folder images.
+% Konten ditulis sebagai komentar agar tidak ada perintah yang dieksekusi tanpa sengaja.
+
+% ?% * Visualisasi dan Perhitungan Geometri dengan EMT
+
+% Euler menyediakan beberapa fungsi untuk melakukan visualisasi dan perhitungan geometri, baik secara nu-merik maupun analitik (seperti biasanya tentunya, menggunakan Maxima). Fungsi-fungsi untuk visualisasi dan perhitungan geometeri tersebut disimpan di dalam file program "geometry.e", sehingga file tersebut harus dipanggil sebelum menggunakan fungsi-fungsi atau perintah-perintah untuk geometri.
+
+% Numerical and symbolic geometry.
+
+% Fungsi-fungsi Geometri
+
+% Fungsi-fungsi untuk Menggambar Objek Geometri:
+
+% defaultd:=textheight()*1.5: nilai asli untuk parameter d setPlotrange(x1,x2,y1,y2): menentukan rentang x dan y pada bidang koordinat
+
+% setPlotRange(r): pusat bidang koordinat (0,0) dan batas-batas sumbu-x dan y adalah -r sd plotPoint (P, "P"): menggambar titik P dan diberi label "P"
+
+% plotSegment (A,B, "AB", d): menggambar ruas garis AB, diberi label "AB" sejauh d plotLine (g, "g", d): menggambar garis g diberi label "g" sejauh d
+
+% plotCircle (c,"c",v,d): Menggambar lingkaran c dan diberi label "c" plotLabel (label, P, V, d): menuliskan label pada posisi P
+
+% Fungsi-fungsi Geometri Analitik (numerik maupun simbolik):
+
+% turn(v, phi): memutar vektor v sejauh phi turnLeft(v):	memutar vektor v ke kiri turnRight(v): memutar vektor v ke kanan normalize(v): normal vektor v
+
+% crossProduct(v, w): hasil kali silang vektorv dan w.
+
+% lineThrough(A, B): garis melalui A dan B, hasilnya [a,b,c] sdh. ax+by=c. lineWithDirection(A,v): garis melalui A searah vektor v getLineDirection(g): vektor arah (gradien) garis g
+
+% getNormal(g): vektor normal (tegak lurus) garis g getPointOnLine(g): titik pada garis g
+
+% perpendicular(A, g): garis melalui A tegak lurus garis g parallel (A, g): garis melalui A sejajar garis g lineIntersection(g, h): titik potong garis g dan h projectToLine(A, g):	proyeksi titik A pada garis g distance(A, B): jarak titik A dan B
+
+% distanceSquared(A, B): kuadrat jarak A dan B quadrance(A, B): kuadrat jarak A dan B areaTriangle(A, B, C): luas segitiga ABC computeAngle(A, B, C):	besar sudut <ABC angleBisector(A, B, C): garis bagi sudut <ABC
+
+% circleWithCenter (A, r): lingkaran dengan pusat A dan jari-jari r getCircleCenter(c): pusat lingkaran c
+
+% getCircleRadius(c): jari-jari lingkaran c circleThrough(A,B,C): lingkaran melalui A, B, C middlePerpendicular(A, B): titik tengah AB
+
+% lineCircleIntersections(g, c): titik potong garis g dan lingkran c circleCircleIntersections (c1, c2): titik potong lingkaran c1 dan c2 planeThrough(A, B, C): bidang melalui titik A, B, C
+
+% Fungsi-fungsi Khusus Untuk Geometri Simbolik:
+
+% getLineEquation (g,x,y): persamaan garis g dinyatakan dalam x dan y
+
+% getHesseForm (g,x,y,A): bentuk Hesse garis g dinyatakan dalam x dan y dengan titik A pad sisi positif (kanan/atas) garis
+
+% quad(A,B): kuadrat jarak AB
+
+% spread(a,b,c): Spread segitiga dengan panjang sisi-sisi a,b,c, yakni sin(alpha)^2 dengan alpha sudut yang menghadap sisi a.
+
+% crosslaw(a,b,c,sa): persamaan 3 quads dan 1 spread pada segitiga dengan panjang sisi a, triplespread(sa,sb,sc): persamaan 3 spread sa,sb,sc yang memebntuk suatu segitiga doublespread(sa): Spread sudut rangkap Spread 2*phi, dengan sa=sin(phi)^2 spread a.
+
+% Contoh 1: Luas, Lingkaran Luar, Lingkaran Dalam Segitiga
+
+% Untuk menggambar objek-objek geometri, langkah pertama adalah menentukan rentang sumbu-sumbu koor-dinat. Semua objek geometri akan digambar pada satu bidang koordinat, sampai didefinisikan bidang koor-dinat yang baru.
+
+% Selanjutnya, tentukan tiga titik dan gambarkan ketiganya.
+
+% Kemudian, gambarkan ketiga ruas garis.
+
+% Fungsi geometri juga menyediakan perintah untuk membuat garis dan lingkaran. Format garis adalah [a,b,c], yang menyatakan garis dengan persamaan ax+by=c.
+
+% [TABEL]
+% | >lineThrough(B,C) // garis yang melalui B dan C |  |
+% |  / [-1, 2, 2] / Tentukan garis yang melalui A dan tegak lurus terhadap BC. |  |
+% | >h=perpendicular(A,lineThrough(B,C)); // garis h tegak lurus BC melalui | A |
+% |  / Tentukan titik potong garis tersebut dengan BC. |  |
+% | >D=lineIntersection(h,lineThrough(B,C)); // D adalah titik potong h dan | BC |
+% |  / Gambarkan titik tersebut. |  |
+% | >plotPoint(D,value=1): // koordinat D ditampilkan |  |
+% |  /  /  /  /  /  / >aspect(1); plotSegment(A,D): // tampilkan semua gambar hasil plot...() |  |
+% [/TABEL]
+
+% Hitung luas ABC:
+
+% 1
+
+% L△ABC = 2 AD.BC.
+
+% 1.5
+
+% Bandingkan dengan rumus determinan.
+
+% 1.5
+
+% Cara lain menghitung luas segitigas ABC:
+
+% 1.5
+
+% Sudut di titik C.
+
+% 36°52’11.63’’
+
+% Selanjutnya, tentukan lingkaran luar segitiga.
+
+% Tampilkan koordinat titik pusat dan jari-jari lingkaran luar.
+
+% [1.16667, 1.16667]
+
+% 1.17851130198
+
+% Sekarang akan digambar lingkaran dalam segitiga ABC. Titik pusat lingkaran dalam adalah titik potong garis-garis bagi sudut.
+
+% [0.86038, 0.86038]
+
+% Tambahkan semua objek ke gambar.
+
+% 0.509653732104
+
+% >plotCircle(circleWithCenter(P,r),"Lingkaran dalam segitiga ABC"): // gambar lingkaran dal
+
+% Latihan
+
+% Tentukan ketiga titik singgung lingkaran dalam dengan sisi-sisi segitiga ABC.
+
+% Gambar segitiga dengan titik-titik sudut ketiga titik singgung tersebut. Merupakan segitiga apakah itu?
+
+% Hitung luas segitiga tersebut.
+
+% Tunjukkan bahwa garis bagi sudut yang ke tiga juga melalui titik pusat lingkaran dalam.
+
+% Gambar jari-jari lingkaran dalam.
+
+% Hitung luas lingkaran luar dan luas lingkaran dalam segitiga ABC. Adakah hubungan antara luas kedua lingkaran tersebut dengan luas segitiga ABC?
+
+% Lingkaran Dalam Segitiga ABC
+
+% Menentukan kembali titik-titik sudut dan pusat lingkaran dalam segitiga ABC berdasarkan Contoh 1.
+
+% Menentukan ketiga titik singgung lingkaran dalam dengan sisi-sisi segitiga ABC.
+
+% Titik singgung diperoleh dengan memproyeksikan pusat lingkaran dalam P secara tegak lurus pada masing-masing sisi segitiga.
+
+% [0.5, 0.5]
+
+% [0.632456, 1.31623]
+
+% [1.31623, 0.632456]
+
+% D =  1 , 1 
+
+% 2 2
+
+%   2 	 2  
+
+%  2   2  
+
+% Ketiga titik tersebut merupakan titik singgung lingkaran dalam dengan sisi AB, BC, dan AC.
+
+% Catatan Tambahan (Latihan Contoh 1 — No. 1: Titik Singgung Lingkaran Dalam):
+% Titik singgung D, E, dan F diperoleh sebagai proyeksi tegak lurus pusat lingkaran dalam P terhadap sisi AB, BC, dan AC. Karena P merupakan pusat lingkaran dalam, jarak tegak lurus PD, PE, dan PF harus sama panjang (sama dengan jari-jari lingkaran dalam r). Kesamaan jarak tersebut dapat dijadikan verifikasi numerik bahwa koordinat ketiga titik singgung sudah tepat.
+
+% Menggambar segitiga dengan titik-titik sudut ketiga titik singgung tersebut.
+
+% Menghitung panjang ketiga sisi segitiga.
+
+% 0.82690521463
+
+% 0.966999966873
+
+% 0.82690521463
+
+% DE = 0.826905
+
+% EF = 0.966999
+
+% FD = 0.826905
+
+% Karena DE=FD, segitiga DEF merupakan segitiga sama kaki.
+
+% Catatan Tambahan (Latihan Contoh 1 — No. 2: Segitiga Titik Singgung DEF):
+% Segitiga DEF yang dibentuk oleh ketiga titik singgung disebut segitiga kontak (contact triangle atau intouch triangle). Karena segitiga asal ABC pada Contoh 1 memiliki dua sisi sama panjang (BC = AC = √5), segitiga kontaknya mewarisi simetri tersebut sehingga berbentuk segitiga sama kaki dengan DE = FD ≈ 0,826905.
+
+% Menghitung luas segitiga yang dibentuk oleh ketiga titik
+
+% singgung.
+
+% 0.324341649025
+
+% L△DEF = 0.324342
+
+% Luas segitiga diperoleh menggunakan fungsi areaTriangle berdasarkan koordinat ketiga titik sudutnya.
+
+% Catatan Tambahan (Latihan Contoh 1 — No. 3: Luas Segitiga DEF):
+% Luas segitiga DEF (L△DEF ≈ 0,324342) selalu lebih kecil daripada luas segitiga asal ABC (L△ABC = 1,5) dan juga lebih kecil daripada luas lingkaran dalamnya (≈ 0,816019), sebab ketiga titik sudut DEF terletak tepat pada keliling lingkaran dalam. Nilai luas ini dapat diverifikasi pula memakai rumus Heron dari panjang DE, EF, dan FD.
+
+% Menunjukkan bahwa garis bagi sudut yang ketiga juga melalui
+
+% titik pusat lingkaran dalam.
+
+% Menentukan ketiga garis bagi sudut segitiga ABC.
+
+% Menentukan titik potong garis bagi sudut.
+
+% [0.86038, 0.86038]
+
+% [0.86038, 0.86038]
+
+% Q = (0.860379610028, 0.860379610028)
+
+% H = (0.860379610028, 0.860379610028)
+
+% Karena Q=H=P, maka ketiga garis bagi sudut
+
+% berpotongan di satu titik yang sama, yaitu pusat lingkaran dalam.
+
+% Catatan Tambahan (Latihan Contoh 1 — No. 4: Konkurensi Garis Bagi Sudut):
+% Sifat bahwa ketiga garis bagi sudut dalam suatu segitiga selalu berpotongan di satu titik tunggal (konkuren) berlaku untuk semua jenis segitiga. Titik potong tunggal P disebut incenter (pusat lingkaran dalam) dan selalu terletak di bagian dalam segitiga.
+
+% Menggambar jari-jari lingkaran dalam.
+
+% Jari-jari lingkaran dalam merupakan jarak tegak lurus dari pusat lingkaran dalam ke sisi segitiga.
+
+% 0.509653732104
+
+% r = PD = PE = PF = 0.509654
+
+% Menggambar ketiga jari-jari lingkaran dalam.
+
+% Catatan Tambahan (Latihan Contoh 1 — No. 5: Menggambar Jari-Jari Lingkaran Dalam):
+% Setiap ruas garis PD, PE, dan PF tegak lurus terhadap sisi segitiga di titik singgungnya masing-masing. Saat menampilkan gambar di EMT, pastikan perintah aspect(1) digunakan agar lingkaran dalam tidak tampak lonjong dan sudut siku-siku antara jari-jari dan sisi segitiga terlihat proporsional.
+
+% Menghitung luas lingkaran luar dan luas lingkaran dalam
+
+% segitiga ABC serta membandingkannya dengan luas segitiga ABC.
+
+% Menentukan lingkaran luar, pusat, dan jari-jarinya.
+
+% Menghitung luas lingkaran luar dan lingkaran dalam.
+
+% Menghitung luas segitiga ABC.
+
+% Menampilkan hasil perhitungan.
+
+% 1.17851130198
+
+% 0.509653732104
+
+% 4.36332312999
+
+% 0.816019036549
+
+% 1.5
+
+% R = 1.178511
+
+% r = 0.509654
+
+% Llingkaran luar = πR2 = 4.363323 Llingkaran dalam = πr2 = 0.816019 L△ABC = 1.5
+
+% Perbandingan luas lingkaran dan segitiga.
+
+% Llingkaran dalam < L△ABC < Llingkaran luar
+
+% Hubungan luas segitiga dengan jari-jari lingkaran dalam.
+
+% L△ABC = r · s
+
+% dengan s merupakan setengah keliling segitiga ABC. Kesimpulan:
+
+% Luas lingkaran luar lebih besar daripada luas segitiga ABC, sedangkan luas lingkaran dalam lebih kecil dari-pada luas segitiga ABC.
+
+% Catatan Tambahan (Latihan Contoh 1 — No. 6: Luas Lingkaran Luar, Lingkaran Dalam, dan Segitiga ABC):
+% Pada setiap segitiga selalu berlaku pertidaksamaan L_lingkaran dalam < L△ABC < L_lingkaran luar serta ketaksamaan Euler R ≥ 2r (kesamaan hanya terjadi pada segitiga sama sisi). Selain hubungan L△ABC = r · s dengan s setengah keliling segitiga, luas segitiga juga berkaitan dengan jari-jari lingkaran luar R melalui rumus L△ABC = (a·b·c) / (4R).
+
+% Contoh 2: Geometri Smbolik
+
+% Kita dapat menghitung geometri secara eksak dan simbolik menggunakan Maxima.
+
+% Berkas geometry.e menyediakan fungsi yang sama (dan lebih banyak lagi) di Maxima. Namun, sekarang kita dapat menggunakan perhitungan simbolik.
+
+% Fungsi untuk garis dan lingkaran bekerja seperti fungsi Euler, tetapi menghasilkan perhitungan dalam bentuk simbolik.
+
+% [- 1, 2, 2]
+
+% Persamaan suatu garis dapat diperoleh dengan mudah.
+
+% hy = x + 1i
+
+% >$getLineEquation(lineThrough([x1,y1],[x2,y2]),x,y), $solve(%,y) // persamaan garis melalu
+
+% y = − (x1 − x) y2 − (x − x2 ) y1
+
+% x2 − x1
+
+% >$getLineEquation(lineThrough(A,[x1,y1]),x,y) // persamaan garis melalui A dan (x1, y1)
+
+% (x1 − 1) y − xy1 = −y1
+
+% [2, 1, 2]
+
+% 2 6 [-, -]
+
+% 5 5
+
+%  2 , 6 
+
+% 3
+
+% √5
+
+%  7 ,
+
+% 7  5 
+
+% ,  √
+
+% A, B, C
+
+% 6 6 3  2
+
+% 1.178511301977579
+
+% arccos  4 
+
+% y = x
+
+% >P &= lineIntersection(angleBisector(A,C,B),angleBisector(C,B,A)); $P // titik potong 2 ga
+
+% " √2 √5 + 2 , √2 √5 + 2 #
+
+% [0.86038, 0.86038]
+
+% Titik Potong Garis dan Lingkaran
+
+% Kita juga dapat menentukan titik potong antara garis dan lingkaran, maupun antara dua lingkaran.
+
+% Perpotongan garis dengan lingkaran menghasilkan dua titik potong dan banyaknya titik potong.
+
+% [4.64575, -1.64575]
+
+% [-0.645751, 3.64575]
+
+% 2
+
+% Perhitungan yang sama menggunakan Maxima.
+
+% [1, 0, 4]
+
+% [1, 1, 3]
+
+% hh√7 + 2, 1 − √7i , h2 − √7, √7 + 1ii
+
+% Akan ditunjukkan bahwa sudut-sudut yang menghadap bsuusr yang sama adalah sama besar.
+
+% 69°17’42.68’’
+
+% 69°17’42.68’’
+
+% Garis Sumbu
+
+% Berikut adalah langkah-langkah menggambar garis sumbu ruas garis AB:
+
+% Gambar lingkaran dengan pusat A melalui B.
+
+% Gambar lingkaran dengan pusat B melalui A.
+
+% Tarik garis melallui kedua titik potong kedua lingkaran tersebut. Garis ini merupakan garis sumbu (melalui titik tengah dan tegak lurus) AB.
+
+% Selanjutnya, lakukan perhitungan yang sama menggunakan Maxima dengan koordinat umum.
+
+% Persamaan untuk titik-titik potong tersebut cukup rumit. Namun, kita dapat menyederhanakannya dengan menyelesaikan persamaan terhadap y.
+
+% — (2 b1 − 2 a1 ) x + b2 2 + b1 2 − a2 2 − a1 2
+
+% 2 b2 − 2 a2
+
+% Hasil ini memang sama dengan persamaan garis sumbu yang dihitung menggunakan cara yang berbeda.
+
+% — (2 b1 − 2 a1 ) x + b2 2 + b1 2 − a2 2 − a1 2
+
+% 2 b2 − 2 a2
+
+% y = (b2 − a2 ) x − a1 b2 + a2 b1
+
+% b1 − a1
+
+% Perhatikan hasil kali gradien garis g dan h adalah:
+
+% −(b1 − a1) × (b2 − a2) = −1.
+
+% (b2 − a2)	(b1 − a1)
+
+% Artinya kedua garis tegak lurus.	Contoh 3: Rumus Heron
+
+% Rumus Heron menyatakan bahwa luas segitiga dengan panjang sisi-sisi a, b dan c adalah:
+
+% L = √s(s − a)(s − b)(s − c)	dengan s = (a + b + c)/2,
+
+% atau bisa ditulis dalam bentuk lain:
+
+% L = 1 √(a + b + c)(b + c − a)(a + c − b)(a + b − c)
+
+% Untuk membuktikan hal ini kita misalkan C(0,0), B(a,0) dan A(x,y), b=AC, c=AB. Luas segitiga ABC adalah
+
+% 1
+
+% L△ABC = 2 a × y.
+
+% Nilai y didapat dengan menyelesaikan sistem persamaan:
+
+% x2 + y2 = b2,	(x − a)2 + y2 = c2.
+
+% >setPlotRange(-1,10,-1,8); plotPoint([0,0], "C(0,0)"); plotPoint([5.5,0], "B(a,0)"); ...
+
+% > plotPoint([7.5,6], "A(x,y)");
+
+% >plotSegment([0,0],[5.5,0], "a",25); plotSegment([5.5,0],[7.5,6],"c",15); ...
+
+% >plotSegment([0,0],[7.5,6],"b",25);
+
+% >plotSegment([7.5,6],[7.5,0],"t=y",25):
+
+% 2	2	2
+
+% - c + b + a
+
+% [[x = --------------, y =
+
+% 2 a
+
+% 4	2 2	2 2	4	2 2	4
+
+% sqrt(- c + 2 b c + 2 a c - b + 2 a b - a )
+
+% -	],
+
+% 2 a
+
+% 2	2	2
+
+% - c + b + a
+
+% [x = --------------, y =
+
+% 2 a
+
+% 4	2 2	2 2	4	2 2	4
+
+% sqrt(- c + 2 b c + 2 a c - b + 2 a b - a )
+
+% -	]]
+
+% 2 a
+
+% Ambil solusi positif untuk y.
+
+% y =	(−c + b + a) (c − b + a) (c + b − a) (c + b + a)
+
+% 2 a
+
+% y =	(a + b + c)(−a + b + c)(a − b + c)(a + b − c)
+
+% 2a
+
+% Menentukan rumus luas segitiga berdasarkan alas dan tinggi.
+
+% H (a, b, c) =	(−c + b + a) (c − b + a) (c + b − a) (c + b + a)
+
+% 4
+
+% Hasilnya adalah rumus Heron.
+
+% H (a, b, c) = a |hsol|
+
+% 2
+
+% Luas =
+
+% 3 √39
+
+% 4
+
+% Segitiga siku-siku merupakan salah satu kasus yang sudah dikenal.
+
+% 6
+
+% Terlihat pula bahwa segitiga ini memiliki luas maksimum untuk dua sisi yang panjangnya 3 dan 4.
+
+% <=7)
+
+% Cara yang sama berlaku untuk kasus umum.
+
+% hc = −√b2 + a2, c = √b2 + a2, c = 0i
+
+% Sekarang, tentukan himpunan semua titik yang memenuhi b+c=d untuk suatu konstanta d. Himpunan terse-but diketahui berbentuk elips.
+
+% 	(d − c)2 − c2 + a2
+
+% q− (d − c)4 + 2 c2 (d − c)2 + 2 a2 (d − c)2 − c4 + 2 a2 c2 − a4 
+
+% x =
+
+% , y =
+
+% 2 a
+
+% 2 a	
+
+% Selanjutnya, bentuk fungsi berdasarkan hasil tersebut.
+
+% >function fx(a,c,d) &= rhs(s1[1]); $fx(a,c,d), function fy(a,c,d) &= rhs(s1[2]); $fy(a,c,d
+
+% — (d − c)4 + 2 c2 (d − c)2 + 2 a2 (d − c)2 − c4 + 2 a2 c2 − a4
+
+% 2 a
+
+% Sekarang himpunan tersebut dapat digambar. Panjang sisi b divariasikan dari 1 sampai 4. Seperti yang telah diketahui, hasil gambarnya berupa elips.
+
+% Kita dapat memeriksa persamaan umum elips tersebut, yaitu
+
+% (x	x  )2
+
+% u2	+
+
+% (y − ym) = 1, v2
+
+% dengan (xm,ym) sebagai pusat elips, sedangkan u dan v adalah panjang setengah sumbu elips.
+
+% 1
+
+% Terlihat bahwa tinggi, sehingga luas segitiga, mencapai maksimum ketika x=0. Jadi, untuk keliling tetap a+b+c=d, luas segitiga maksimum terjadi jika segitiga tersebut sama sisi. Selanjutnya, hal ini akan diturunkan secara analitik.
+
+%  d (d − 2 a) (d − 2 b) − (−d + 2 b + 2 a) d (d − 2 b) = 0, d (d − 2 a) (d − 2 b) − (−d + 2 b + 2 a) d (d − 2 a) = 0 
+
+% Diperoleh beberapa titik minimum yang berkaitan dengan segitiga degenerat (salah satu sisinya 0), serta solusi a=b=c=d/3.
+
+%   a = d, b = d , a = 0, b = d , a = d, b = 0 , a = d, b = d 
+
+% Metode Lagrange juga dapat digunakan untuk memaksimumkan H(a,b,c)^2 dengan kendala jumlah sisi tetap.
+
+% d	d
+
+% [[a = 0, b = -, c = -, la = 0],
+
+% 2	2
+
+% d	d	d	d
+
+% [a = -, b = 0, c = -, la = 0], [a = -, b = -, c = 0, la = 0],
+
+% 2	2	2	2
+
+% 3
+
+% d	d	d	d
+
+% [a = -, b = -, c = -, la = ---]]
+
+% 3	3	3	108
+
+% Kita dapat menggambarkan situasi tersebut. Pertama, tentukan titik-titik menggunakan Maxima.
+
+% c2 + b2 + a2
+
+% ,
+
+% 2 a
+
+% √−c4 + 2 b2 c2 + 2 a2 c2 − b4 + 2 a2 b2 − a4
+
+% 2 a
+
+% [a, 0]
+
+% Kemudian, tentukan rentang gambar dan gambarkan titik-titiknya.
+
+% Gambarkan ruas-ruas garisnya.
+
+% Tentukan garis sumbu ruas garis menggunakan Maxima.
+
+% Selanjutnya, tentukan pusat lingkaran.
+
+% Kita memperoleh rumus jari-jari lingkaran luar.
+
+% i a b c
+
+% √c − b − a √c − b + a √c + b − a √c + b + a
+
+% Tambahkan hasil tersebut ke gambar.
+
+% Dengan menggunakan geometri, kita memperoleh rumus sederhana
+
+% a
+
+% = 2r
+
+% sin(α)
+
+% untuk jari-jari. Kebenaran rumus ini dapat diperiksa menggunakan Maxima. Maxima akan memfaktorkan bentuk tersebut jika kedua ruas dikuadratkan terlebih dahulu.
+
+% 4 a2 b2 c2
+
+% − (c − b − a) (c − b + a) (c + b − a) (c + b + a)
+
+% Contoh 4: Garis Euler dan Parabola
+
+% Garis Euler adalah garis yang ditentukan dari suatu segitiga yang bukan segitiga sama sisi. Garis ini meru-pakan garis istimewa pada segitiga dan melalui beberapa titik penting yang berkaitan dengan segitiga terse-but, antara lain titik ortosenter, pusat lingkaran luar, titik berat, titik Exeter, dan pusat lingkaran sembilan titik segitiga.
+
+% Sebagai demonstrasi, kita menghitung dan menggambar garis Euler pada sebuah segitiga.
+
+% Pertama, tentukan titik-titik sudut segitiga di Euler. Kita menggunakan definisi yang dapat ditampilkan dalam bentuk ekspresi simbolik.
+
+% Untuk menggambar objek geometri, tentukan bidang gambar, kemudian tambahkan titik-titik ke bidang terse-but. Semua objek geometri akan ditambahkan ke bidang gambar yang sedang aktif.
+
+% Sisi-sisi segitiga juga dapat ditambahkan.
+
+% Berikut luas segitiga yang dihitung menggunakan rumus determinan. Tentu saja, nilai mutlak dari hasil terse-but harus diambil.
+
+% 7
+
+% − 2
+
+% Kita dapat menghitung koefisien persamaan sisi c.
+
+% [- 1, 3, - 2]
+
+% Selanjutnya, kita memperoleh persamaan garis tersebut.
+
+% 3 y − x = −2
+
+% Untuk bentuk Hesse, kita perlu menentukan sebuah titik yang terletak pada sisi positif garis. Dengan mema-sukkan titik tersebut, diperoleh jarak bertanda positif terhadap garis.
+
+% Sekarang, hitung lingkaran luar segitiga ABC.
+
+% 7
+
+% √10
+
+%  5   2
+
+% y − 14	+
+
+%  3   2
+
+% x − 14	=
+
+% 325
+
+% 98
+
+%   3  ,  5  
+
+% Gambarkan lingkaran dan pusatnya. Cu dan U masih berupa bentuk simbolik. Kita menghitung nilai ekspresi tersebut di Euler.
+
+% Kita dapat menghitung titik potong garis-garis tinggi segitiga ABC (yaitu ortosenter) secara numerik meng-gunakan perintah berikut.
+
+%  11 , 2 
+
+% Sekarang, kita dapat menghitung garis Euler segitiga.
+
+% 19 y	x	1
+
+% — 14 − 14 = − 2
+
+% Tambahkan garis tersebut ke gambar.
+
+% Titik berat segitiga seharusnya terletak pada garis ini.
+
+% 1	1
+
+% − 2 = − 2
+
+% Berdasarkan teori, berlaku MH=2*MO. Penyederhanaan dengan radcan diperlukan untuk memperoleh hasil tersebut.
+
+% 2
+
+% Fungsi geometri juga menyediakan perintah untuk menghitung sudut.
+
+% 60°15’18.43’’
+
+% arccos
+
+% 	4	
+
+% √5 √13
+
+% Persamaan untuk pusat lingkaran dalam cukup rumit.
+
+%   3
+
+%   √√
+
+% √	 √
+
+%   √√	3	
+
+%  22 + 1	5  13   15  2 + 3
+
+% ,
+
+% 14
+
+% 	2   3	5  13 + 5 22 + 5
+
+% 14	
+
+% Selanjutnya, hitung bentuk untuk jari-jari lingkaran dalam.
+
+% −41 √2 − 31  √5 √13 + 115 √2 + 614
+
+% 7 √2
+
+% Tambahkan hasil tersebut ke gambar.
+
+% Parabola
+
+% Selanjutnya akan dicari persamaan tempat kedudukan titik-titik yang berjarak sama ke titik C dan ke garis AB.
+
+% 3 y −√ x + 2 − q(2 − y)2 + (1 − x)2 = 0
+
+% Persamaan tersebut dapat digambar menjadi satu dengan gambar sebelumnya.
+
+% Persamaan ini seharusnya dapat diselesaikan sebagai suatu fungsi, tetapi penyelesai bawaan Maxima hanya dapat menemukan solusinya jika persamaan dikuadratkan. Akibatnya, kita memperoleh satu solusi semu.
+
+% [y = - 3 x - sqrt(70) sqrt(9 - 2 x) + 26,
+
+% y = - 3 x + sqrt(70) sqrt(9 - 2 x) + 26]
+
+% Solusi pertama adalah maxima: akar[1]
+
+% Dengan menambahkan solusi pertama ke gambar, terlihat bahwa solusi tersebut memang merupakan tempat kedudukan yang dicari. Berdasarkan teori, kurva tersebut merupakan parabola yang telah diputar.
+
+% g (x) = −3 x − √70 √9 − 2 x + 26
+
+% atas
+
+% 2.135605779339061
+
+% " 80 − 3 √11 √70 , 20 − √11 √70 #
+
+% 2.135605779339061
+
+% Ternyata jarak T ke C sama dengan jarak T ke AB. Coba Anda pilih titik T yang lain dan ulangi perhitungan-perhitungan di atas untuk menunjukkan bahwa hasilnya juga sama.
+
+% Contoh 5: Trigonometri Rasional
+
+% Pembahasan ini terinspirasi oleh ceramah N. J. Wildberger. Dalam bukunya yang berjudul "Divine Propor-tions", Wildberger mengusulkan penggantian konsep jarak dan sudut klasik dengan konsep kuadrans (quad-rance) dan sebaran sudut (spread). Dengan konsep tersebut, fungsi trigonometri dapat dihindari pada banyak contoh, sehingga stay "rational".
+
+% Pada bagian berikut, konsep-konsep tersebut diperkenalkan dan beberapa masalah diselesaikan. Perhitungan simbolik menggunakan Maxima digunakan di sini. Hal ini memang tidak memperlihatkan keunggulan utama trigonometri rasional, yaitu bahwa perhitungan dapat dilakukan hanya dengan kertas dan pensil. Anda dapat memeriksa hasil-hasil without a computer.
+
+% Perhitungan rasional secara simbolik sering menghasilkan bentuk yang sederhana. Sebaliknya, trigonometri klasik dapat menghasilkan bentuk trigonometri yang rumit, yang kemudian perlu diubah menjadi nilai ap-proximations only.
+
+% Sebagai pengantar, kita menggunakan segitiga siku-siku dengan perbandingan sisi terkenal 3, 4, dan 5. Perintah-perintah berikut merupakan perintah Euler untuk menggambar geometri bidang yang terdapat dalam berkas Euler "geometry.e".
+
+% Tentu saja,
+
+% a
+
+% sin(wa) = c ,
+
+% dengan wa sebagai sudut di A. Cara biasa untuk menghitung sudut ini adalah menggunakan fungsi invers sinus. Hasilnya berupa sudut yang kurang sederhana dan hanya dapat ditampilkan approximately.
+
+% 36°52’11.63’’
+
+% Trigonometri rasional berusaha menghindari hal tersebut.
+
+% Konsep pertama dalam trigonometri rasional adalah kuadrans (quadrance), yang menggantikan konsep jarak. Kuadrans merupakan kuadrat dari jarak. Dalam pembahasan berikut, a, b, dan c menyatakan kuadrans sisi-sisi segitiga.
+
+% Dengan demikian, teorema Pythagoras cukup ditulis sebagai a+b=c.
+
+% 25 = 25
+
+% Konsep kedua dalam trigonometri rasional adalah spread. Spread mengukur besar keterbukaan antara dua garis. Nilainya 0 jika kedua garis sejajar dan 1 jika kedua garis tegak lurus. Nilai ini merupakan kuadrat sinus sudut antara kedua garis.
+
+% Spread antara garis AB dan AC pada gambar di atas didefinisikan sebagai
+
+% s = sin(α)2 = a,
+
+% a	c
+
+% dengan a dan c merupakan kuadrans sisi-sisi pada segitiga siku-siku yang salah satu titik sudutnya berada di A.
+
+% 9
+
+% 25
+
+% Besaran ini lebih mudah dihitung daripada sudut. Namun, sifat penjumlahan sudut tidak lagi dapat digu-nakan secara langsung.
+
+% Nilai pendekatan sudut wa juga dapat diubah menjadi spread, kemudian ditampilkan dalam bentuk pecahan.
+
+% 9/25
+
+% Hukum cosinus dalam trigonometri klasik dapat dituliskan dalam bentuk "hukum silang" (cross law) berikut.
+
+% (c + b − a)2 = 4bc (1 − sa)
+
+% Di sini a, b, dan c adalah kuadrans sisi-sisi segitiga, sedangkan sa adalah spread pada titik sudut A. Seperti biasa, sisi a berhadapan dengan sudut A.
+
+% Hukum-hukum tersebut telah tersedia dalam berkas geometry.e yang dimuat ke Euler.
+
+% (cc + bb − aa)2 = 4 bb cc (1 − saa)
+
+% Untuk kasus ini, kita memperoleh
+
+% 1024 = 1024
+
+% Gunakan hukum silang untuk menentukan spread di A. Untuk itu, bentuk hukum silang untuk kuadrans a, b, dan c, kemudian selesaikan terhadap spread sa yang belum diketahui.
+
+% Perhitungan ini dapat dilakukan secara manual, tetapi di sini digunakan Maxima. Hasilnya sama dengan hasil yang telah diperoleh sebelumnya.
+
+% x =  9 
+
+% 25
+
+% Hasil ini telah diketahui. Definisi spread merupakan kasus khusus dari hukum silang.
+
+% Persamaan ini juga dapat diselesaikan untuk a, b, dan c secara umum. Hasilnya berupa rumus untuk menghi-tung spread suatu sudut segitiga jika diketahui kuadrans ketiga sisinya.
+
+% −cc2 − (−2 bb − 2 aa) cc − bb2 + 2 aa bb − aa2
+
+% 4 bb cc
+
+% Hasil tersebut dapat dibuat menjadi sebuah fungsi. Fungsi seperti ini telah didefinisikan dalam berkas geom-etry.e milik Euler.
+
+% 9
+
+% 25
+
+% Sebagai contoh, fungsi tersebut dapat digunakan untuk menghitung sudut segitiga dengan panjang sisi
+
+% 4a
+
+% a,	a,
+
+% 7
+
+% Hasilnya berupa bilangan rasional, sesuatu yang tidak selalu mudah diperoleh dengan trigonometri klasik.
+
+% 6
+
+% 7
+
+% Berikut adalah besar sudut dalam derajat.
+
+% 67°47’32.44’’
+
+% Contoh Lain
+
+% Sekarang, kita coba contoh yang lebih lanjut. Tentukan tiga titik sudut segitiga sebagai berikut.
+
+% Dengan teorema Pythagoras, jarak antara dua titik dapat dihitung dengan mudah. Pertama, gunakan fungsi distance dari berkas Euler untuk geometri. Fungsi distance menggunakan konsep geometri klasik.
+
+% √10
+
+% Euler juga memiliki fungsi untuk menghitung kuadrans antara dua titik-titik.
+
+% Pada contoh berikut, karena c+b tidak sama dengan a, segitiga tersebut bukan rectangular.
+
+% 17
+
+% Pertama, hitung sudut dengan cara biasa. Fungsi computeAngle menggunakan metode standar berdasarkan hasil kali titik dua vektor. Hasilnya berupa nilai pendekatan desimal.
+
+% A =< 1, 2 >	B =< 4, 3 >,	C =< 0, 4 >
+
+% a = C − B =< −4, 1 >,	c = A − B =< −3, −1 >,	β = ∠ABC
+
+% a.c = |a|.|c| cos β
+
+% a.c	12 − 1	11
+
+% cos ∠ABC = cos β = |a|.|c| = √17√10 = √17√10
+
+% 32.4711922908
+
+% arccos
+
+% 	11	
+
+% √10 √17
+
+% Dengan kertas dan pensil, perhitungan yang sama dapat dilakukan menggunakan hukum silang. Kita ma-sukkan kuadrans a, b, dan c ke dalam hukum silang, lalu selesaikan terhadap x.
+
+% x = 49
+
+% 50
+
+% Itulah yang dilakukan oleh fungsi spread yang didefinisikan dalam berkas "geometry.e".
+
+% 49
+
+% 170
+
+% Maxima memperoleh hasil yang sama menggunakan trigonometri biasa jika kita meminta Maxima menyeder-hanakan suku sin(arccos(...)) menjadi bentuk pecahan. Perhitungan ini tidak selalu mudah dilakukan secara manual.
+
+% 49
+
+% 170
+
+% Setelah memperoleh spread di B, kita dapat menghitung tinggi ha terhadap sisi a. Ingat bahwa
+
+% s  = ha
+
+% b	c
+
+% by definition.
+
+% 49
+
+% 17
+
+% Gambar berikut dibuat menggunakan program geometri C.a.R., yang dapat menggambarkan kuadrans dan spread.
+
+% image: (20) Rational_Geometry_CaR.png
+
+% Berdasarkan definisi, panjang ha adalah akar kuadrat dari kuadransnya.
+
+% 7
+
+% √17
+
+% Sekarang luas segitiga dapat dihitung. Jangan lupa bahwa besaran yang digunakan adalah kuadrans!
+
+% 7
+
+% 2
+
+% Rumus determinan biasa memberikan hasil yang sama.
+
+% 7
+
+% 2
+
+% Rumus Heron
+
+% Sekarang, selesaikan masalah ini untuk kasus umum.
+
+% Pertama, hitung spread di B untuk segitiga dengan sisi a, b, dan c. Kemudian, hitung kuadrat luas (disebut juga "quadrea"), lalu faktorkan menggunakan Maxima sehingga diperoleh rumus Heron yang terkenal.
+
+% Memang, perhitungan ini cukup sulit jika dilakukan hanya dengan kertas dan pensil.
+
+% (−c + b + a) (c − b + a) (c + b − a) (c + b + a) 16
+
+% Aturan Triple Spread
+
+% Kekurangan spread adalah besaran ini tidak dapat dijumlahkan secara langsung seperti sudut. Namun, tiga spread pada suatu segitiga memenuhi aturan yang disebut "triple spread" berikut.
+
+% (sc + sb + sa)2 = 2 sc2 + sb2 + sa2 + 4 sa sb sc
+
+% Aturan ini berlaku untuk tiga sudut yang jumlahnya 180°.
+
+% α + β + γ = π
+
+% Karena spread dari
+
+% α, π − α
+
+% sama, aturan triple spread juga berlaku jika
+
+% α + β = γ
+
+% Karena spread sudut negatif sama dengan spread sudut positifnya, aturan triple spread juga berlaku jika
+
+% α + β + γ = 0
+
+% Sebagai contoh, spread untuk sudut 60° adalah 3/4. Persamaan tersebut memiliki solusi kedua, yaitu ketika semua spread bernilai 0.
+
+%  x = 3 , x = 0 
+
+% Spread sudut 90° jelas bernilai 1. Jika dua sudut berjumlah 90°, spread keduanya memenuhi persamaan triple spread dengan a,b,1. Melalui perhitungan berikut, diperoleh a+b=1.
+
+% [x = 1 − y]
+
+% Karena spread sudut 180°-t sama dengan spread sudut t, rumus triple spread juga berlaku jika salah satu sudut merupakan jumlah atau selisih dari dua sudut lainnya.
+
+% Dengan demikian, kita dapat menentukan spread sudut rangkap. Perhatikan bahwa kembali diperoleh dua solusi. Hasil ini kemudian dibuat menjadi sebuah fungsi.
+
+%  x = 4 a − 4 a2, x = 0 
+
+% - 4 (a - 1) a
+
+% Garis Bagi Sudut
+
+% Situasi ini telah kita kenal sebelumnya.
+
+% Mari hitung panjang garis bagi sudut di A. Namun, kita ingin menyelesaikannya untuk a, b, dan c secara umum.
+
+% Karena itu, pertama-tama hitung spread sudut hasil pembagian dua di A menggunakan rumus triple spread.
+
+% Masalah pada rumus ini kembali muncul, yaitu terdapat dua solusi. Kita harus memilih solusi yang benar. Solusi lainnya mengacu pada sudut bagi 180°-wa.
+
+% −√b2 + a b + b + a
+
+% 2 b + 2 a
+
+% Mari periksa hasilnya pada segitiga siku-siku dengan perbandingan sisi 3, 4, dan 5.
+
+% 1
+
+% 10
+
+% Sudut dapat ditampilkan di Euler setelah spread diubah menjadi radian.
+
+% 18°26’5.82’’
+
+% Titik P merupakan perpotongan garis bagi sudut dengan sumbu-y.
+
+% [0, 1.33333]
+
+% Mari periksa besar sudut pada contoh khusus ini.
+
+% 0.321750554397
+
+% 0.321750554397
+
+% Sekarang, hitung panjang garis bagi sudut AP.
+
+% Kita menggunakan aturan sinus pada segitiga APC. Aturan ini menyatakan bahwa
+
+% BC
+
+% sin(wa)
+
+% AC
+
+% =
+
+% sin(wb)
+
+% AB
+
+% =
+
+% sin(wc)
+
+% berlaku pada setiap segitiga. Jika kedua ruas dikuadratkan, diperoleh aturan yang disebut "hukum spread".
+
+% a	b	c
+
+%  =  = 
+
+% sa	sb	sb
+
+% dengan a, b, dan c menyatakan kuadrans.
+
+% Karena spread CPA adalah 1-sa2, diperoleh bisa/1=b/(1-sa2), sehingga kuadrans garis bagi bisa dihitung.
+
+% 2 b (b + a)
+
+% √b (b + a) + b + a
+
+% Periksa rumus ini menggunakan nilai pada segitiga 3-4-5.
+
+% 4.21637021356
+
+% 4.21637021356
+
+% Titik P juga dapat dihitung menggunakan rumus spread.
+
+% b  √b (b + a) − b − a 
+
+% —	√b (b + a) + b + a
+
+% Nilainya sama dengan hasil yang diperoleh menggunakan rumus trigonometri.
+
+% 1.33333333333
+
+% Sudut Tali Busur
+
+% Perhatikan situasi berikut.
+
+% Kita dapat menggunakan Maxima untuk menyelesaikan rumus triple spread terhadap sudut-sudut di pusat O untuk r. Dengan demikian, diperoleh rumus kuadrat jari-jari lingkaran luar berdasarkan kuadrans sisi-sisinya.
+
+% Kali ini, Maxima menghasilkan beberapa akar kompleks yang tidak digunakan.
+
+% $rabc
+
+% a b c
+
+% −c2 − 2 b c + a (−2 c − 2 b) + b2 + a2
+
+% Hasil tersebut dapat dibuat menjadi fungsi Euler.
+
+% Periksa hasilnya untuk titik A, B, dan C.
+
+% Hasilnya menunjukkan bahwa jari-jari memang bernilai 1.
+
+% 1
+
+% Spread CBA ternyata hanya bergantung pada b dan c. Inilah yang disebut teorema sudut tali busur.
+
+% b
+
+% 4
+
+% Spread tersebut adalah b/(4r). Dengan demikian, sudut keliling yang menghadap tali busur b besarnya seten-gah sudut pusat yang menghadap busur yang sama.
+
+% 0
+
+% Contoh 6: Jarak Minimal pada Bidang
+
+% Pengantar
+
+% Fungsi yang memasangkan setiap titik M pada bidang dengan jarak AM dari titik tetap A memiliki garis-garis level yang sederhana, yaitu lingkaran-lingkaran berpusat di A.
+
+% Grafik fungsi tersebut juga sederhana, yaitu bagian atas sebuah kerucut.
+
+% Nilai minimum 0 dicapai ketika M berimpit dengan A.
+
+% Dua Titik
+
+% Sekarang, perhatikan fungsi MA+MB dengan A dan B sebagai dua titik tetap. Telah diketahui bahwa kurva levelnya berbentuk elips dengan titik fokus A dan B, kecuali untuk nilai minimum AB yang konstan pada ruas garis [AB].
+
+% Grafik fungsi tersebut lebih menarik:
+
+% Pembatasan fungsi pada garis AB menghasilkan bentuk yang lebih dikenal:
+
+% Tiga Titik
+
+% Sekarang masalahnya lebih rumit. Tidak banyak yang mengetahui bahwa MA+MB+MC mencapai nilai mini-mum di satu titik pada bidang, tetapi menentukan titik tersebut tidak sesederhana sebelumnya.
+
+% Jika salah satu sudut segitiga ABC lebih dari 120° (misalnya sudut A), maka nilai minimum dicapai tepat di titik tersebut (dalam hal ini jumlah jarak AB+AC).
+
+% Contoh:
+
+% Namun, jika semua sudut segitiga ABC kurang dari 120°, nilai minimum dicapai di titik F yang berada di bagian dalam segitiga. Titik tersebut merupakan satu-satunya titik yang membentuk sudut sama terhadap sisi-sisi segitiga ABC (masing-masing 120° ).
+
+% Akan menjadi kegiatan yang menarik untuk membuat gambar di atas menggunakan perangkat lunak ge-ometri, misalnya perangkat lunak berbasis Java yang memiliki perintah untuk menggambar garis kontur.
+
+% Pembahasan di atas berkaitan dengan penemuan Pierre de Fermat, seorang hakim dari Prancis. Ia menulis surat kepada tokoh-tokoh lain, seperti pendeta Marin Mersenne dan Blaise Pascal, yang bekerja dalam bidang perpajakan. Titik tunggal F yang meminimumkan FA+FB+FC disebut titik Fermat segitiga. Namun, beberapa tahun sebelumnya, ilmuwan Italia Torricelli diduga telah menemukan titik tersebut. Bagaimanapun, titik ini secara umum dinamai titik F.
+
+% Empat Titik
+
+% Langkah berikutnya adalah menambahkan titik keempat D dan meminimumkan MA+MB+MC+MD. Misal-nya, seorang penyedia layanan televisi kabel ingin menentukan lokasi antena agar dapat menjangkau empat desa dengan panjang kabel seminimal mungkin.
+
+% Nilai minimum tetap ada, tetapi tidak dicapai di salah satu titik sudut A, B, C nor D:
+
+% [0.142858, 0.142857]
+
+% Dalam kasus ini, koordinat titik optimal tampaknya berupa bilangan rasional atau mendekati rasional. Sekarang ABCD berbentuk persegi. Kita memperkirakan titik optimal berada di pusat ABCD.
+
+% Contoh 7: Bola Dandelin dengan Povray
+
+% Demonstrasi ini dapat dijalankan jika Povray telah terpasang dan pvengine.exe tersedia di program path. Pertama, hitung jari-jari kedua bola.
+
+% Pada gambar di bawah, diperlukan dua lingkaran yang menyinggung dua garis pembentuk kerucut serta satu garis yang membentuk bidang pemotong kerucut.
+
+% Untuk itu, digunakan berkas geometry.e milik Euler.
+
+% Pertama, tentukan dua garis pembentuk kerucut.
+
+% [- a, 1, 0]
+
+% [- a, - 1, 0]
+
+% Kemudian, tentukan garis ketiga.
+
+% [- 1, 2, 1]
+
+% Gambarkan semua objek yang telah ditentukan.
+
+% Sekarang, ambil sebuah titik umum pada sumbu-y.
+
+% [0, u]
+
+% Hitung jarak titik tersebut ke garis g1.
+
+% a2 u	2
+
+% a2 + 1 − u
+
+% a2 u2
+
+% + (a2 + 1)2
+
+% Hitung jarak titik tersebut ke garis g.
+
+% s u + 2 − u  +
+
+% (2 u − 1)2
+
+% 25
+
+% Tentukan pusat kedua lingkaran dengan menyamakan jarak yang bersesuaian.
+
+% Terdapat dua solusi.
+
+% "u =
+
+% −√5 √a2 + 1 + 2 a2 + 2
+
+% 4 a2 − 1	, u =
+
+% √5 √a2 + 1 + 2 a2 + 2
+
+% 4 a2 − 1
+
+% Hitung nilai solusi simbolik untuk memperoleh kedua pusat dan kedua jaraknya.
+
+% [0.333333, 1]
+
+% [0.149071, 0.447214]
+
+% Gambarkan kedua lingkaran pada gambar.
+
+% Menggambar dengan Povray
+
+% Selanjutnya, gambarkan semua objek menggunakan Povray. Perhatikan bahwa jika Anda mengubah perintah dalam rangkaian perintah Povray berikut, jalankan kembali semua perintah dengan Shift-Return.
+
+% Pertama, muat fungsi-fungsi Povray.
+
+% C:\Program Files\POV-Ray\v3.7\bin\pvengine64.exe
+
+% Atur adegan (scene) sesuai kebutuhan.
+
+% Selanjutnya, tuliskan kedua bola ke dalam berkas Povray.
+
+% Kemudian, tambahkan kerucut transparan.
+
+% Buat bidang yang dibatasi oleh kerucut.
+
+% Sekarang, tentukan dua titik pada lingkaran, yaitu titik tempat bola menyinggung kerucut.
+
+% Kemudian, tentukan dua titik tempat bola menyinggung bidang. Kedua titik tersebut merupakan fokus elips.
+
+% Selanjutnya, hitung titik potong ruas P1P2 dengan bidang.
+
+% Hubungkan titik-titik tersebut menggunakan ruas garis.
+
+% Sekarang, buat pita berwarna abu-abu pada bagian tempat bola menyinggung kerucut.
+
+% Jalankan program Povray.
+
+% Untuk menghasilkan tampilan anaglif, semua objek perlu dimasukkan ke dalam sebuah fungsi scene. Fungsi ini akan digunakan dua kali pada bagian berikutnya.
+
+% global a,u,dd,g,g1,defaultpointsize; writeln(povsphere([0,0,u[1]],dd[1],povlook(red)));
+
+% writeln(povsphere([0,0,u[2]],dd[2],povlook(red)));
+
+% writeln(povcone([0,0,0],0,[0,0,a],1,povlook(lightgray,1))); gp=g();
+
+% pc=povcone([0,0,0],0,[0,0,a],1,"");
+
+% vp=[gp[1],0,gp[2]]; dp=gp[3]; writeln(povplane(vp,dp,povlook(blue,0.5),pc)); P1=projectToLine([0,u[1]],g1()); P1=turnz([P1[1],0,P1[2]]); writeln(povpoint(P1,povlook(yellow))); P2=projectToLine([0,u[2]],g1()); P2=turnz([P2[1],0,P2[2]]); writeln(povpoint(P2,povlook(yellow))); P3=projectToLine([0,u[1]],g()); P3=[P3[1],0,P3[2]];
+
+% writeln(povpoint(P3,povlook(yellow))); P4=projectToLine([0,u[2]],g()); P4=[P4[1],0,P4[2]];
+
+% writeln(povpoint(P4,povlook(yellow)));
+
+% t1=scalp(vp,P1)-dp; t2=scalp(vp,P2)-dp; P5=P1+t1/(t1-t2)*(P2-P1); writeln(povpoint(P5,povlook(yellow))); writeln(povsegment(P1,P2,povlook(yellow))); writeln(povsegment(P5,P3,povlook(yellow))); writeln(povsegment(P5,P4,povlook(yellow)));
+
+% pcw=povcone([0,0,0],0,[0,0,a],1.01);
+
+% pc1=povcylinder([0,0,P1[3]-defaultpointsize/2],[0,0,P1[3]+defaultpointsize/2],1); writeln(povintersection([pcw,pc1],povlook(gray)));
+
+% pc2=povcylinder([0,0,P2[3]-defaultpointsize/2],[0,0,P2[3]+defaultpointsize/2],1); writeln(povintersection([pcw,pc2],povlook(gray)));
+
+% endfunction
+
+% Kacamata merah-sian diperlukan untuk melihat efek berikut dengan baik.
+
+% Contoh 8: Geometri Bumi
+
+% Dalam notebook ini, kita akan melakukan beberapa perhitungan pada geometri bola. Fungsi-fungsinya terda-pat dalam berkas "spherical.e" di folder examples. Berkas tersebut harus dimuat terlebih dahulu.
+
+% Untuk memasukkan posisi geografis, gunakan vektor dengan dua koordinat dalam radian (lintang utara dan bujur timur; nilai negatif menyatakan lintang selatan dan bujur barat). Berikut adalah koordinat Kampus FMIPA UNY.
+
+% [-0.13569, 1.92657]
+
+% Posisi ini dapat ditampilkan menggunakan sposprint (spherical position print).
+
+% S 7°46.467’ E 110°23.050’
+
+% Tambahkan dua kota lainnya, yaitu Solo dan Semarang.
+
+% S 7°34.333’ E 110°49.683’
+
+% S 6°59.050’ E 110°24.533’
+
+% Pertama, hitung vektor dari satu posisi ke posisi lainnya pada bola ideal. Vektor ini berbentuk [arah, jarak] dalam radian. Untuk memperoleh jarak di permukaan bumi, kalikan dengan jari-jari bumi pada lintang 7°.
+
+% FMIPA-So
+
+% 65°20’26.60’’
+
+% 53.8945384608
+
+% Hasil ini merupakan pendekatan yang baik. Perintah-perintah berikut menggunakan pendekatan yang lebih akurat sehingga untuk jarak yang relatif pendek hasilnya hampir sama.
+
+% Commands must be separated by semicolon or comma!
+
+% Found: // perkiraan jarak FMIPA-Semarang (character 32) You can disable this in the Options menu.
+
+% Error in:
+
+% esdist(FMIPA,Semarang)->" km" // perkiraan jarak FMIPA-Semaran ...
+
+% ^
+
+% Terdapat fungsi untuk menentukan arah perjalanan dengan memperhitungkan bentuk elipsoid bumi. Hasil-nya juga ditampilkan menggunakan format khusus.
+
+% 65.34°
+
+% Jumlah sudut segitiga pada permukaan bola lebih dari 180°.
+
+% >asum=sangle(Solo,FMIPA,Semarang)+sangle(FMIPA,Solo,Semarang)+sangle(FMIPA,Semarang,Solo);
+
+% 180°0’10.77’’
+
+% Hal ini dapat digunakan untuk menghitung luas segitiga. Catatan: untuk segitiga yang sangat kecil, hasilnya kurang akurat karena kesalahan pengurangan pada asum-pi.
+
+% Commands must be separated by semicolon or comma!
+
+% Found: // perkiraan luas segitiga FMIPA-Solo-Semarang (character 32) You can disable this in the Options menu.
+
+% Error in:
+
+% (asum-pi)*rearth(48°)^2->" km^2" // perkiraan luas segitiga FM ...
+
+% ^
+
+% Tersedia fungsi untuk menghitungnya dengan menggunakan lintang rata-rata segitiga untuk menentukan jari-jari bumi serta memperhitungkan kesalahan pembulatan pada segitiga yang sangat kecil.
+
+% 2123.64310526 km^2
+
+% Kita juga dapat menambahkan vektor pada suatu posisi. Sebuah vektor memuat arah dan jarak, keduanya dalam radian. Untuk memperoleh vektor, gunakan svector. Untuk menambahkan vektor pada posisi, gunakan saddvector.
+
+% S 7°34.333’ E 110°49.683’
+
+% S 7°34.333’ E 110°49.683’
+
+% Fungsi-fungsi ini mengasumsikan bola ideal. Perhitungan serupa dapat dilakukan pada model bumi.
+
+% S 7°34.333’ E 110°49.683’
+
+% S 7°34.333’ E 110°49.683’
+
+% Mari beralih ke contoh yang lebih besar, yaitu Tugu Jogja dan Monas Jakarta (koordinat diperoleh menggu-nakan Google Earth). untuk mencari koordinatnya).
+
+% S 7°46.998’ E 110°21.966’
+
+% S 6°10.500’ E 106°48.717’
+
+% Menurut Google Earth, jaraknya adalah 429,66 km. Hasil perhitungan kita memberikan nilai pendekatan yang baik.
+
+% Commands must be separated by semicolon or comma!
+
+% Found: // perkiraan jarak Tugu Jogja - Monas Jakarta (character 32) You can disable this in the Options menu.
+
+% Error in:
+
+% esdist(Tugu,Monas)->" km" // perkiraan jarak Tugu Jogja - Mona ...
+
+% ^
+
+% Arah perjalanan sama dengan hasil yang dihitung oleh Google Earth.
+
+% 294°17’2.85’’
+
+% Namun, posisi tujuan tidak lagi diperoleh secara tepat jika kita menambahkan arah dan jarak pada posisi awal. Hal ini terjadi karena kita tidak menghitung fungsi invers secara tepat, melainkan menggunakan pendekatan jari-jari bumi sepanjang lintasan.
+
+% S 6°10.500’ E 106°48.717’
+
+% Meskipun demikian, kesalahannya tidak terlalu besar.
+
+% S 6°10.500’ E 106°48.717’
+
+% Tentu saja, kita tidak dapat mempertahankan arah kompas yang sama dari satu tempat ke tempat lain jika in-gin menempuh lintasan terpendek. Bayangkan Anda terbang ke arah timur laut dari sembarang titik di bumi. Anda akan bergerak melingkar menuju Kutub Utara jika arah tersebut dipertahankan. Lintasan lingkaran besar tidak memiliki arah kompas yang konstan!
+
+% Perhitungan berikut menunjukkan bahwa hasilnya akan jauh dari posisi tujuan yang benar jika arah per-jalanan yang sama terus digunakan.
+
+% Sekarang, jarak dibagi menjadi sepuluh bagian dan ditambahkan sebanyak sepuluh kali dengan menggu-nakan arah menuju Monas yang dihitung di Tugu.
+
+% Hasilnya menyimpang cukup jauh.
+
+% S 6°11.250’ E 106°48.372’ 1.529km
+
+% Sebagai contoh lain, ambil dua titik di bumi yang memiliki lintang yang sama.
+
+% Lintasan terpendek dari P1 ke P2 bukanlah mengikuti lingkaran lintang 30°, melainkan lintasan yang lebih pendek dan dimulai sekitar 10° lebih ke utara dari P1.
+
+% 79.69°
+
+% Namun, jika arah kompas ini terus diikuti, lintasan akan berputar menuju Kutub Utara. Oleh karena itu, arah perjalanan harus disesuaikan sepanjang perjalanan. Sebagai pendekatan, arah diperbarui setiap menempuh 1/10 dari jarak total.
+
+% 79.69°
+
+% 81.67°
+
+% 83.71°
+
+% 85.78°
+
+% 87.89°
+
+% 90.00°
+
+% 92.12°
+
+% 94.22°
+
+% 96.29°
+
+% 98.33°
+
+% Jarak yang diperoleh belum tepat karena terdapat kesalahan kecil setiap kali kita mempertahankan arah yang sama dalam jarak yang terlalu jauh.
+
+% 0.203km
+
+% Kita memperoleh pendekatan yang baik jika arah perjalanan diperbarui setiap menempuh 1/100 dari jarak total dari Tugu ke Monas.
+
+% 0.000km
+
+% Untuk keperluan navigasi, kita dapat memperoleh rangkaian posisi GPS sepanjang lingkaran besar menuju Monas menggunakan fungsi navigate.
+
+% S 7°46.998’ E 110°21.966’
+
+% S 7°37.422’ E 110°0.573’
+
+% S 7°27.829’ E 109°39.196’
+
+% S 7°18.219’ E 109°17.834’
+
+% S 7°8.592’ E 108°56.488’
+
+% S 6°58.948’ E 108°35.157’
+
+% S 6°49.289’ E 108°13.841’
+
+% S 6°39.614’ E 107°52.539’
+
+% S 6°29.924’ E 107°31.251’
+
+% S 6°20.219’ E 107°9.977’
+
+% S 6°10.500’ E 106°48.717’
+
+% Kita membuat fungsi untuk menggambar bumi, kedua posisi, serta posisi-posisi di antaranya.
+
+% useglobal; plotearth;
+
+% plotpos(Tugu,"Tugu Jogja"); plotpos(Monas,"Tugu Monas"); plotposline(v);
+
+% endfunction
+
+% Sekarang, gambarkan semuanya.
+
+% Atau gunakan plot3d untuk memperoleh tampilan anaglif. Tampilan ini akan terlihat lebih baik jika dilihat menggunakan kacamata merah-sian.
+
+% Latihan
+
+% Gambarlah segi-n beraturan jika diketahui titik pusat O, n, dan jarak titik pusat ke titik-titik sudut segi-n tersebut (jari-jari lingkaran luar segi-n), r.
+
+% Petunjuk:
+
+% Besar sudut pusat yang menghadap masing-masing sisi segi-n adalah (360/n).
+
+% Titik-titik sudut segi-n merupakan perpotongan lingkaran luar segi-n dan garis-garis yang melalui pusat dan saling membentuk sudut sebesar kelipatan (360/n).
+
+% Untuk n ganjil, pilih salah satu titik sudut adalah di atas.
+
+% Untuk n genap, pilih 2 titik di kanan dan kiri lurus dengan titik pusat.
+
+% Anda dapat menggambar segi-3, 4, 5, 6, 7, dst beraturan.
+
+% Gambarlah suatu parabola yang melalui 3 titik yang diketahui. Petunjuk:
+
+% Misalkan persamaan parabolanya y= ax^2+bx+c.
+
+% Substitusikan koordinat titik-titik yang diketahui ke persamaan tersebut.
+
+% Selesaikan SPL yang terbentuk untuk mendapatkan nilai-nilai a, b, c.
+
+% Gambarlah suatu segi-4 yang diketahui keempat titik sudutnya, misalnya A, B, C, D.
+
+% Tentukan apakah segi-4 tersebut merupakan segi-4 garis singgung
+
+% (sisinya-sisintya merupakan garis singgung lingkaran yang sama yakni lingkaran dalam segi-4 tersebut).
+
+% Suatu segi-4 merupakan segi-4 garis singgung apabila keempat
+
+% garis bagi sudutnya bertemu di satu titik.
+
+% Jika segi-4 tersebut merupakan segi-4 garis singgung, gambar
+
+% lingkaran dalamnya.
+
+% Tunjukkan bahwa syarat suatu segi-4 merupakan segi-4 garis
+
+% singgung apabila hasil kali panjang sisi-sisi yang berhadapan sama.
+
+% Gambarlah suatu ellips jika diketahui kedua titik fokusnya, misalnya P dan Q. Ingat ellips dengan fokus P dan Q adalah tempat kedudukan titik-titik yang jumlah jarak ke P dan ke Q selalu sama (konstan).
+
+% Gambarlah suatu hiperbola jika diketahui kedua titik fokusnya, misalnya P dan Q. Ingat ellips dengan fokus P dan Q adalah tempat kedudukan titik-titik yang selisih jarak ke P dan ke Q selalu sama (konstan).
+
+% Jawaban:
+
+% Menggambar segi-(n) beraturan
+
+% 360◦
+
+% θ =
+
+% n
+
+% Ak =  r cos  θ0 + 2πk  , r sin  θ + 2πk   ,	k = 0, 1, . . . , n − 1.
+
+% OAk = r
+
+% Catatan Tambahan (Latihan Akhir — No. 1: Menggambar Segi-n Beraturan):
+% Sudut awal θ₀ menentukan orientasi segi-n beraturan: untuk n genap, pemilihan θ₀ = 0 menempatkan dua titik sudut sejajar sumbu-x (kanan dan kiri pusat O); sedangkan untuk n ganjil, gunakan θ₀ = π/2 agar salah satu titik sudut tepat berada di atas pusat O. Penggunaan aspect(1) penting agar panjang seluruh sisi dan jari-jari lingkaran luar tampak sama.
+
+% Menggambar parabola melalui tiga titik
+
+% y = ax2 + bx + c c = 1
+
+% a + b + c = 2
+
+% 4a + 2b + c = 5
+
+% a = 1,	b = 0,	c = 1
+
+% y = x2 + 1
+
+% [[a = 1, b = 0, c = 1]]
+
+% Catatan Tambahan (Latihan Akhir — No. 2: Menggambar Parabola Melalui Tiga Titik):
+% Tiga titik menentukan persamaan parabola y = ax² + bx + c secara tunggal selama ketiga titik memiliki absis (nilai x) yang berbeda dan tidak segaris (non-kolinear). Apabila penyelesaian SPL menghasilkan a = 0, berarti ketiga titik tersebut segaris dan membentuk garis lurus, bukan parabola.
+
+% Menggambar segi-4 garis singgung dan lingkaran dalam
+
+% I = l1 ∩ l2 ∩ l3 ∩ l4
+
+% IAsisi = IBsisi = ICsisi = IDsisi = r AB + CD = BC + DA
+
+% 2
+
+% 2
+
+% 2
+
+% 2
+
+% Catatan Tambahan (Latihan Akhir — No. 3: Segi-4 Garis Singgung dan Lingkaran Dalam):
+% Berdasarkan Teorema Pitot, syarat perlu dan cukup agar suatu segi-4 cembung merupakan segi-4 garis singgung (tangential quadrilateral) adalah JUMLAH panjang sisi-sisi yang berhadapan sama (AB + CD = BC + DA), bukan hasil kalinya. Pada contoh persegi A(-2,-2), B(2,-2), C(2,2), D(-2,2), syarat tersebut terpenuhi (4 + 4 = 4 + 4) dan jarak pusat I(0,0) ke keempat sisi sama, yaitu r = 2.
+
+% Menggambar elips berdasarkan dua titik fokus
+
+% PF + QF = 2a
+
+% c2 = a2 − b2
+
+% x2	y2
+
+% a2 + b2 = 1
+
+% x2	y2
+
+% +  = 1
+
+% 9	5
+
+% Catatan Tambahan (Latihan Akhir — No. 4: Menggambar Elips dari Dua Titik Fokus):
+% Pada elips dengan fokus P(-c,0) dan Q(c,0), panjang sumbu semi-mayor a harus selalu lebih besar daripada setengah jarak fokus c (a > c) agar b = √(a² − c²) bernilai real. Representasi parametrik x = a cos(t), y = b sin(t) untuk t ∈ [0, 2π] menghasilkan kurva tertutup yang mulus di EMT dibandingkan bentuk eksplisit y = ±b√(1 − x²/a²).
+
+% Menggambar hiperbola berdasarkan dua titik fokus
+
+% |PF − QF| = 2a c2 = a2 + b2
+
+% x2	y2
+
+% a2 − b2 = 1
+
+% y2
+
+% x	 = 1
+
+% 3
+
+% Catatan Tambahan (Latihan Akhir — No. 5: Menggambar Hiperbola dari Dua Titik Fokus):
+% Berbeda dengan elips, pada hiperbola berlaku c > a sehingga b = √(c² − a²). Karena hiperbola terdiri atas dua cabang terpisah (kanan dan kiri), keduanya digambar terpisah menggunakan fungsi hiperbolik x = ±a cosh(t) dan y = b sinh(t) dengan opsi >add pada cabang kedua agar tampil dalam satu bidang koordinat.
+
+% Catatan Teori 1: Dasar-Dasar Geometri Bidang
+
+% Geometri bidang mempelajari titik, garis, ruas garis, sudut, dan bangun datar pada suatu bidang. Titik meny-atakan posisi, sedangkan garis merupakan kumpulan titik yang memanjang tanpa batas ke dua arah. Ruas garis memiliki dua titik ujung. Jarak antara dua titik A(x1,y1) dan B(x2,y2) dihitung dengan rumus:
+
+% AB = √(x2 − x1)2 + (y2 − y1)2.
+
+% Persamaan garis umum dapat ditulis ax+by=c. Dua garis sejajar memiliki arah yang sama, sedangkan dua garis tegak lurus memiliki hasil kali gradien -1 apabila kedua gradien terdefinisi. Perintah geometry.e seperti lineThrough, parallel, perpendicular, dan distance membantu melakukan konstruksi serta perhitungan terse-but.
+
+% Catatan Teori 2: Segitiga dan Lingkaran
+
+% Segitiga adalah bangun datar yang dibatasi tiga ruas garis. Jumlah sudut dalam segitiga adalah 180°. Luas segitiga dapat dihitung dengan setengah hasil kali alas dan tinggi:
+
+% 1
+
+% L =  a t.
+
+% 2
+
+% Lingkaran adalah himpunan titik yang berjarak sama terhadap satu titik tetap yang disebut pusat. Jari-jari dilambangkan r dan diameter 2r. Luas dan keliling lingkaran berturut-turut adalah:
+
+% L = πr2,	K = 2πr.
+
+% Lingkaran luar segitiga melalui ketiga titik sudut segitiga. Pusatnya merupakan titik potong garis-garis sumbu sisi. Lingkaran dalam menyinggung ketiga sisi segitiga dan pusatnya merupakan titik potong garis-garis bagi sudut.
+
+% Catatan Teori 3: Garis Sumbu, Garis Tinggi, dan Garis Bagi
+
+% Garis sumbu suatu ruas garis adalah garis yang melalui titik tengah ruas garis dan tegak lurus terhadapnya. Garis tinggi segitiga adalah garis yang melalui titik sudut dan tegak lurus sisi di hadapannya. Garis bagi sudut membagi sebuah sudut menjadi dua sudut yang sama besar. Ketiga garis sumbu berpotongan di pusat lingkaran luar, sedangkan ketiga garis bagi berpotongan di pusat lingkaran dalam.
+
+% Catatan Teori 4: Rumus Heron
+
+% Jika panjang sisi-sisi segitiga adalah a, b, dan c, semiperimeter segitiga adalah s=(a+b+c)/2. Rumus Heron menyatakan:
+
+% L = √s(s − a)(s − b)(s − c).
+
+% Rumus ini berguna ketika tinggi segitiga tidak diketahui. Syarat panjang sisi membentuk segitiga adalah jumlah dua sisi yang lebih pendek harus lebih besar daripada sisi terpanjang.
+
+% Catatan Teori 5: Garis Euler dan Parabola
+
+% Pada segitiga yang bukan segitiga sama sisi, garis Euler melalui ortosenter H, titik berat G, dan pusat lingkaran luar O. Ketiga titik tersebut segaris dan memenuhi OG:GH=1:2. Parabola adalah tempat kedudukan titik yang jaraknya ke suatu titik tetap (fokus) sama dengan jaraknya ke suatu garis tetap (direktriks).
+
+% PF = d(P, ℓ).
+
+% Catatan Teori 6: Trigonometri Rasional
+
+% Kuadrans (quadrance) adalah kuadrat jarak dua titik. Spread adalah kuadrat sinus sudut antara dua garis. Jika sudutnya theta, maka:
+
+% q = d2,	s = sin2 θ.
+
+% Pada segitiga siku-siku berlaku teorema Pythagoras dalam bentuk kuadrans a+b=c. Trigonometri rasional menggunakan kuadrans dan spread agar sejumlah perhitungan dapat dilakukan dengan operasi aljabar ra-sional tanpa menghitung besar sudut secara langsung.
+
+% Catatan Teori 7: Jarak Minimum dan Titik Fermat
+
+% Masalah jarak minimum mencari titik P yang meminimumkan jumlah jarak ke beberapa titik tetap. Untuk dua titik A dan B, nilai minimum PA+PB adalah AB dan dicapai pada setiap titik P di ruas AB. Untuk tiga titik yang membentuk segitiga, titik peminimum dikenal sebagai titik Fermat. Jika salah satu sudut segitiga sekurang-kurangnya 120°, titik minimum berada pada titik sudut tersebut. Jika semua sudut kurang dari 120°, titik minimum berada di bagian dalam segitiga dan membentuk sudut 120° terhadap pasangan titik sudut.
+
+% Catatan Teori 8: Bola Dandelin dan Irisan Kerucut
+
+% Bola Dandelin adalah bola yang menyinggung kerucut dan bidang pemotongnya. Pada irisan kerucut berben-tuk elips, titik singgung bola dengan bidang merupakan fokus-fokus elips. Konstruksi ini menjelaskan sifat fokus elips melalui hubungan geometri ruang.
+
+% Catatan Teori 9: Geometri Bola dan Geografi
+
+% Geometri bola mempelajari titik, garis, jarak, dan sudut pada permukaan bola. Lintasan terpendek antara dua titik pada bola adalah busur lingkaran besar. Berbeda dari segitiga bidang, jumlah sudut segitiga bola lebih besar dari 180°. Kelebihan sudut tersebut berhubungan dengan luas segitiga bola.
+
+% ===================================================================== LATIHAN TAM-
+
+% BAHAN DAN PENYELESAIANNYA DENGAN EMT/EULER ===========================================
+
+% Latihan A: Menghitung Jarak, Titik Tengah, dan Luas Segitiga
+
+% Soal: Diketahui A=(0,0), B=(4,0), dan C=(1,3). Tentukan panjang AB, BC, AC, titik tengah AB, dan luas segitiga ABC.
+
+% Penyelesaian:
+
+% 4
+
+% 4.24264068712
+
+% 3.16227766017
+
+% [2, 0]
+
+% 6
+
+% Penjelasan: Panjang sisi dihitung dengan fungsi distance. Titik tengah diperoleh dengan merata-ratakan ko-ordinat kedua titik ujung. Fungsi areaTriangle menghitung luas segitiga secara langsung. Karena AB berada pada sumbu-x, tinggi segitiga terhadap AB adalah 3, sehingga luasnya 1/2*4*3=6 satuan luas.
+
+% Catatan tambahan: Hasil areaTriangle dapat diperiksa menggunakan rumus alas kali tinggi dibagi dua atau rumus determinan.
+
+% Catatan Tambahan (Latihan A — Jarak, Titik Tengah, dan Luas Segitiga):
+% Perlu diperhatikan bahwa fungsi areaTriangle(A,B,C) menghitung luas bertanda (signed area) sesuai orientasi urutan titik A, B, C (berlawanan arah jarum jam bernilai positif, searah jarum jam bernilai negatif). Secara geometris, luas segitiga diambil nilai mutlaknya dan dapat dicek cepat dengan rumus 1/2 × alas × tinggi = 1/2 × 4 × 3 = 6.
+
+% Latihan B: Persamaan Garis Melalui Dua Titik
+
+% Soal: Tentukan persamaan garis melalui P=(1,2) dan Q=(3,6). Penyelesaian:
+
+% [-4, 2, 0]
+
+% 2 y − x = 1
+
+% Penjelasan: Fungsi lineThrough menghasilkan koefisien [a,b,c] untuk persamaan ax+by=c. Kedua titik yang diberikan terletak pada garis tersebut. Persamaan garisnya dapat disederhanakan menjadi y=2x.
+
+% Catatan tambahan: Untuk memeriksa persamaan, substitusikan koordinat P dan Q ke persamaan garis. Kedua titik harus memenuhi persamaan.
+
+% Catatan Tambahan (Latihan B — Persamaan Garis Melalui Dua Titik):
+% Dari keluaran g = [-4, 2, 0], persamaan garis yang benar melalui P(1,2) dan Q(3,6) adalah -4x + 2y = 0 atau y = 2x. Apabila keluaran simbolik $getLineEquation(g,x,y) menampilkan persamaan berbeda, pastikan variabel simbolik g di Maxima telah diperbarui menggunakan operator &= sebelum memanggil fungsi tersebut.
+
+% Latihan C: Lingkaran Luar Segitiga
+
+% Soal: Tentukan pusat dan jari-jari lingkaran luar segitiga dengan titik sudut A=(0,0), B=(4,0), dan C=(0,3). Penyelesaian:
+
+% [2, 1.5]
+
+% 2.5
+
+% Penjelasan: Fungsi circleThrough menentukan lingkaran yang melalui ketiga titik sudut. Segitiga tersebut siku-siku di A, sehingga pusat lingkaran luar terletak di titik tengah hipotenusa BC dan jari-jarinya setengah panjang BC. Hasilnya dapat diperiksa secara geometris.
+
+% Catatan tambahan: Pada segitiga siku-siku, pusat lingkaran luar selalu berada di titik tengah hipotenusa.
+
+% Catatan Tambahan (Latihan C — Lingkaran Luar Segitiga Siku-Siku):
+% Sifat bahwa pusat lingkaran luar segitiga siku-siku terletak di titik tengah hipotenusa merupakan konsekuensi langsung dari Teorema Thales. Karena hipotenusa BC memiliki panjang 5 (tripel Pythagoras 3-4-5), jari-jari lingkaran luarnya tepat setengah hipotenusa, yaitu R = 5/2 = 2,5.
+
+% Latihan D: Luas Segitiga dengan Rumus Heron
+
+% Soal: Hitung luas segitiga dengan panjang sisi 5, 6, dan 7. Penyelesaian:
+
+% 9
+
+% 14.6969384567
+
+% Penjelasan: Semiperimeter segitiga adalah 9. Dengan memasukkan nilai tersebut ke rumus Heron, diperoleh luas 6*sqrt(6) satuan luas.
+
+% Catatan tambahan: Periksa terlebih dahulu ketaksamaan segitiga. Karena 5+6>7, 5+7>6, dan 6+7>5, ketiga panjang sisi dapat membentuk sebuah segitiga.
+
+% Catatan Tambahan (Latihan D — Luas Segitiga dengan Rumus Heron):
+% Rumus Heron sangat praktis ketika hanya panjang ketiga sisi yang diketahui tanpa informasi sudut atau koordinat titik. Dengan s = (5+6+7)/2 = 9, hasil eksak √(9·4·3·2) = 6√6 ≈ 14,696938 satuan luas dapat langsung dibandingkan dengan output numerik EMT.
+
+% Latihan E: Persamaan Parabola dari Fokus dan Direktriks
+
+% Soal: Tentukan persamaan parabola yang fokusnya F=(0,2) dan direktriksnya y=-2. Penyelesaian: Jarak titik (x,y) ke fokus sama dengan jaraknya ke direktriks.
+
+% √x2 + (y − 2)2 = |y + 2|.
+
+% Dengan menguadratkan kedua ruas diperoleh x^2=8y. Catatan: parabola membuka ke atas, titik puncaknya (0,0), dan parameter p=2.
+
+% Catatan Tambahan (Latihan E — Persamaan Parabola dari Fokus dan Direktriks):
+% Secara umum, parabola vertikal dengan puncak (0,0), fokus (0,p), dan direktriks y = -p memenuhi persamaan baku x² = 4py. Pada soal ini p = 2 sehingga diperoleh x² = 8y, dengan sumbu simetri pada sumbu-y (x = 0) dan lebar latus rectum sebesar |4p| = 8.
+
+% Latihan F: Menghitung Kuadrans dan Spread
+
+% Soal: Diketahui segitiga siku-siku dengan sisi siku-siku 3 dan 4 serta hipotenusa 5. Tentukan kuadrans ketiga sisinya dan spread sudut yang berhadapan dengan sisi 3.
+
+% Penyelesaian:
+
+% [TABEL]
+% | >a / >b / >c / >sa / >sa | &= &= &= / &= | 3^2; / 4^2; / 5^2; / spread(a,b,c); |  |
+% |  |  |  |  /  / 9 / --25 |
+% | >a |  |  |  |
+% |  |  |  |  /  / 9 |
+% | >b |  |  |  |
+% |  |  |  |  /  / 16 |
+% | >c |  |  |  |
+% |  |  |  |  /  / 25 |
+% | >sa |  |  |  |
+% [/TABEL]
+
+% 9
+
+% --25
+
+% Penjelasan: Kuadrans merupakan kuadrat panjang sisi, sehingga nilainya berturut-turut 9, 16, dan 25. Spread sudut yang berhadapan dengan sisi 3 adalah sin^2(theta)=3^2/5^2=9/25.
+
+% Catatan tambahan: Pada segitiga siku-siku, kuadrans kedua sisi siku-siku berjumlah sama dengan kuadrans hipotenusa.
+
+% Catatan Tambahan (Latihan F — Kuadrans dan Spread):
+% Dalam trigonometri rasional, kuadrans menggantikan panjang sisi (menghindari akar kuadrat) dan spread menggantikan sudut (menghindari fungsi trigonometri transendental). Nilai spread selalu berada pada selang [0, 1], dengan spread = 0 menyatakan dua garis sejajar dan spread = 1 menyatakan dua garis saling tegak lurus.
+
+% Latihan G: Menentukan Titik yang Meminimumkan Jumlah Jarak Dua Titik
+
+% Soal: Diketahui A=(-1,0) dan B=(3,0). Jelaskan nilai minimum PA+PB. Penyelesaian:
+
+% 4
+
+% Penjelasan: Berdasarkan ketaksamaan segitiga, PA+PB>=AB. Kesamaan terjadi apabila P berada pada ruas garis AB. Jadi nilai minimum PA+PB adalah AB=4.
+
+% Catatan tambahan: Terdapat tak hingga banyak titik P yang mencapai minimum, yaitu semua titik pada ruas AB, bukan hanya satu titik.
+
+% Catatan Tambahan (Latihan G — Minimum Jumlah Jarak Dua Titik):
+% Geometri ini berkaitan erat dengan konsep elips: himpunan titik P dengan PA + PB = k membentuk elips jika k > AB, dan menyusut menjadi tepat ruas garis AB (elips terdegenerasi) saat k mencapai nilai minimum k = AB = 4.
+
+% Latihan H: Jarak Dua Lokasi pada Permukaan Bumi
+
+% Soal: Gunakan fungsi geometri bola untuk memperkirakan jarak antara dua posisi geografis yang diberikan. Koordinat dinyatakan dalam lintang dan bujur.
+
+% Contoh penyelesaian menggunakan dua posisi yang telah didefinisikan pada bagian Geometri Bumi:
+
+% 53.8940045493 km
+
+% Penjelasan: Fungsi esdist memperkirakan jarak di permukaan bumi dengan memperhitungkan bentuk bumi yang mendekati elipsoid. Hasilnya merupakan jarak lintasan geodesik pendekatan, bukan jarak garis lurus pada peta datar.
+
+% Catatan tambahan: Pastikan koordinat lintang dan bujur dimasukkan dalam satuan sudut yang sesuai dengan fungsi spherical.e.
+
+% Catatan Tambahan (Latihan H — Jarak Dua Lokasi pada Permukaan Bumi):
+% Pada berkas spherical.e, pastikan sudut lintang dan bujur dinyatakan dalam satuan radian (misalnya dengan fungsi rad(...) atau tanda derajat °). Gunakan tanda negatif untuk Lintang Selatan (LS) dan Bujur Barat (BB), serta tanda positif untuk Lintang Utara (LU) dan Bujur Timur (BT).
+
+% ===================================================================== PENYELESA-
+
+% IAN LATIHAN ASLI YANG TERDAPAT PADA NOTEBOOK ============================================
+
+% Penyelesaian Latihan pada Contoh 1
+
+% Latihan 1. Menentukan titik singgung lingkaran dalam dengan ketiga sisi segitiga ABC.
+
+% Titik singgung diperoleh dengan memproyeksikan pusat lingkaran dalam P ke setiap sisi segitiga.
+
+% [0.5, 0.5]
+
+% [0.632456, 1.31623]
+
+% [1.31623, 0.632456]
+
+% Penjelasan: Proyeksi tegak lurus dari pusat lingkaran dalam ke sisi segitiga merupakan titik singgung lingkaran dalam dengan sisi tersebut. Ketiga jarak dari P ke titik-titik singgung sama dengan jari-jari lingkaran dalam.
+
+% Catatan Tambahan (Penyelesaian Latihan Asli Contoh 1 — Latihan 1):
+% Fungsi projectToLine(P, lineThrough(A,B)) langsung menghasilkan kaki garis tegak lurus dari P ke sisi AB. Untuk memastikan tidak ada kekeliruan penamaan sisi, periksa apakah distance(P,TAB) = distance(P,TBC) = distance(P,TAC) = r.
+
+% Latihan 2. Menggambar segitiga yang titik sudutnya merupakan ketiga titik singgung tersebut.
+
+% Penjelasan: Ketiga titik singgung membentuk segitiga dalam segitiga ABC. Pada umumnya segitiga tersebut bukan segitiga sama sisi.
+
+% Catatan Tambahan (Penyelesaian Latihan Asli Contoh 1 — Latihan 2):
+% Untuk menentukan jenis segitiga yang dibentuk ketiga titik singgung (sama sisi, sama kaki, atau sembarang), selalu gunakan perhitungan panjang sisi melalui fungsi distance dan jangan hanya mengandalkan tampilan visual grafik.
+
+% Latihan 3. Menghitung luas segitiga yang dibentuk oleh titik singgung.
+
+% 0.324341649025
+
+% Penjelasan: Fungsi areaTriangle menghitung luas berdasarkan koordinat ketiga titik singgung. Latihan 4. Menunjukkan bahwa garis bagi sudut ketiga juga melalui pusat lingkaran dalam.
+
+% Catatan Tambahan (Penyelesaian Latihan Asli Contoh 1 — Latihan 3):
+% Nilai luas segitiga kontak sebesar ≈ 0,324342 yang dihasilkan fungsi areaTriangle dapat diverifikasi menggunakan rumus Heron dari panjang ketiga sisinya atau menggunakan rumus determinan koordinat.
+
+% [0.86038, 0.86038]
+
+% [0.86038, 0.86038]
+
+% Penjelasan: Titik potong garis bagi sudut ketiga dengan garis bagi sudut yang telah digunakan menghasilkan titik P yang sama. Dengan demikian, ketiga garis bagi sudut berpotongan di satu titik.
+
+% Catatan Tambahan (Penyelesaian Latihan Asli Contoh 1 — Latihan 4):
+% Selain membandingkan koordinat titik potong lineIntersection(h, l) dengan P, verifikasi dapat pula dilakukan dengan mengecek bahwa jarak tegak lurus dari P ke garis bagi sudut ketiga bernilai 0.
+
+% Latihan 5. Menggambar jari-jari lingkaran dalam.
+
+% Penjelasan: Setiap ruas dari pusat P ke titik singgung tegak lurus terhadap sisi segitiga dan panjangnya sama dengan jari-jari lingkaran dalam.
+
+% Catatan Tambahan (Penyelesaian Latihan Asli Contoh 1 — Latihan 5):
+% Menambahkan label "r" pada ketiga ruas garis jari-jari lingkaran dalam serta mengaktifkan aspect(1) akan memperjelas secara visual bahwa ketiga jari-jari sama panjang dan tegak lurus pada masing-masing sisi segitiga.
+
+% Latihan 6. Menghitung luas lingkaran luar dan lingkaran dalam.
+
+% 1.17851130198
+
+% 2
+
+% 4.36332312999
+
+% 0.81601903655
+
+% 1.5
+
+% Penjelasan: Luas lingkaran luar adalah pi*R^2 dan luas lingkaran dalam adalah pi*r^2. Keduanya berbeda dari luas segitiga ABC. Tidak terdapat kesamaan umum antara luas kedua lingkaran dan luas segitiga; keti-ganya merupakan besaran luas untuk daerah yang berbeda.
+
+% Catatan Tambahan (Penyelesaian Latihan Asli Contoh 1 — Latihan 6):
+% Catatan koreksi nilai: jari-jari lingkaran dalam segitiga ABC pada Contoh 1 adalah r ≈ 0,509654 (bukan 2), sehingga L_dalam = πr² ≈ 0,816019 dan L_luar = πR² ≈ 4,363323. Meskipun tidak ada kesamaan langsung antara luas kedua lingkaran dengan luas segitiga, keduanya terhubung oleh ketaksamaan L_dalam < L△ABC < L_luar serta relasi L△ABC = r·s = abc/(4R).
+
+% Penyelesaian Latihan Asli pada Bagian Akhir Notebook
+
+% Soal: Gambarlah segi-n beraturan jika diketahui pusat O, banyak sisi n, dan jari-jari lingkaran luar r.
+
+% Teori: Sudut pusat antara dua titik sudut berurutan adalah 360°/n. Dengan pusat O=(0,0), koordinat titik sudut ke-k dapat ditentukan menggunakan:
+
+% Pk = (r cos(2πk/n), r sin(2πk/n)).
+
+% Contoh EMT untuk segi enam beraturan dengan r=2:
+
+% Penjelasan: Enam titik sudut diperoleh dengan membagi satu putaran penuh menjadi enam sudut pusat yang sama besar, yaitu 60°. Setiap titik berjarak 2 satuan dari pusat. Menghubungkan titik-titik secara berurutan menghasilkan segi enam beraturan.
+
+% Catatan tambahan: Untuk menggambar segi-n beraturan lainnya, ubah nilai n dan r. Pastikan n merupakan bilangan bulat positif minimal 3.
+
+% Catatan Tambahan (Penyelesaian Latihan Asli Bagian Akhir — Segi-n Beraturan):
+% Untuk menggambar segi-n beraturan dengan n yang besar (misalnya segi-12 atau segi-20), penggunaan perulangan (loop) di EMT jauh lebih ringkas daripada mendefinisikan titik sudut satu per satu. Pastikan n adalah bilangan bulat ≥ 3 dan gunakan aspect(1) agar bentuk poligon tetap simetris.
+
+% ===================================================================== AKHIR MATERI TAMBAHAN =====================================================================
+
+% Gambar asli 1: images/gambar-001.png
+% Gambar asli 2: images/gambar-002.png
+% Gambar asli 3: images/gambar-003.png
+% Gambar asli 4: images/gambar-004.png
+% Gambar asli 5: images/gambar-005.png
+% Gambar asli 6: images/gambar-006.png
+% Gambar asli 7: images/gambar-007.png
+% Gambar asli 8: images/gambar-008.png
+% Gambar asli 9: images/gambar-009.png
+% Gambar asli 10: images/gambar-010.png
+% Gambar asli 11: images/gambar-011.png
+% Gambar asli 12: images/gambar-012.jpeg
+% Gambar asli 13: images/gambar-013.jpeg
+% Gambar asli 14: images/gambar-014.jpeg
+% Gambar asli 15: images/gambar-015.png
+% Gambar asli 16: images/gambar-016.png
+% Gambar asli 17: images/gambar-017.png
+% Gambar asli 18: images/gambar-018.png
+% Gambar asli 19: images/gambar-019.png
+% Gambar asli 20: images/gambar-020.png
+% Gambar asli 21: images/gambar-021.png
+% Gambar asli 22: images/gambar-022.png
+% Gambar asli 23: images/gambar-023.png
+% Gambar asli 24: images/gambar-024.png
+% Gambar asli 25: images/gambar-025.png
+% Gambar asli 26: images/gambar-026.png
+% Gambar asli 27: images/gambar-027.png
+% Gambar asli 28: images/gambar-028.png
+% Gambar asli 29: images/gambar-029.png
+% Gambar asli 30: images/gambar-030.png
+% Gambar asli 31: images/gambar-031.png
+% Gambar asli 32: images/gambar-032.png
+% Gambar asli 33: images/gambar-033.png
+% Gambar asli 34: images/gambar-034.png
+% Gambar asli 35: images/gambar-035.png
+% Gambar asli 36: images/gambar-036.png
+% Gambar asli 37: images/gambar-037.png
+% Gambar asli 38: images/gambar-038.png
+% Gambar asli 39: images/gambar-039.png
+% Gambar asli 40: images/gambar-040.png
+% Gambar asli 41: images/gambar-041.png
+% Gambar asli 42: images/gambar-042.png
+% Gambar asli 43: images/gambar-043.png
+% Gambar asli 44: images/gambar-044.png
+% Gambar asli 45: images/gambar-045.png
+% Gambar asli 46: images/gambar-046.png
+% Gambar asli 47: images/gambar-047.png
+% Gambar asli 48: images/gambar-048.png
+% Gambar asli 49: images/gambar-049.png
+% Gambar asli 50: images/gambar-050.png
+% Gambar asli 51: images/gambar-051.jpeg
+% Gambar asli 52: images/gambar-052.jpeg
+% Gambar asli 53: images/gambar-053.jpeg
+% Gambar asli 54: images/gambar-054.jpeg
+% Gambar asli 55: images/gambar-055.png
+% Gambar asli 56: images/gambar-056.jpeg
+% Gambar asli 57: images/gambar-057.jpeg
+% Gambar asli 58: images/gambar-058.jpeg
+% Gambar asli 59: images/gambar-059.jpeg
+% Gambar asli 60: images/gambar-060.jpeg
+% Gambar asli 61: images/gambar-061.jpeg
+% Gambar asli 62: images/gambar-062.jpeg
+% Gambar asli 63: images/gambar-063.jpeg
+% Gambar asli 64: images/gambar-064.png
+% Gambar asli 65: images/gambar-065.png
+% Gambar asli 66: images/gambar-066.jpeg
+% Gambar asli 67: images/gambar-067.jpeg
+% Gambar asli 68: images/gambar-068.jpeg
+% Gambar asli 69: images/gambar-069.jpeg
+% Gambar asli 70: images/gambar-070.png
+% Gambar asli 71: images/gambar-071.png
+% Gambar asli 72: images/gambar-072.png
+% Gambar asli 73: images/gambar-073.png
+% Gambar asli 74: images/gambar-074.png
+% Gambar asli 75: images/gambar-075.png
+% Gambar asli 76: images/gambar-076.jpeg
+% Gambar asli 77: images/gambar-077.jpeg
+% Gambar asli 78: images/gambar-078.png
